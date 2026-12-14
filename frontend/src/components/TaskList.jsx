@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useResource } from '../useResource';
+import { toDate } from '../toDate';
 
 export default function TaskList({ token, onExpired }) {
   const { data, error, run } = useResource('/tasks', token, onExpired);
@@ -21,16 +22,22 @@ export default function TaskList({ token, onExpired }) {
       {error && <p role="alert">{error}</p>}
       {data.length === 0 && <p>No tasks yet. Add your first one above.</p>}
       <ul>
-        {data.map((t) => (
-          <li key={t.id}>
-            <label className={t.done ? 'done' : ''}>
-              <input type="checkbox" checked={t.done}
-                onChange={() => run(`/tasks/${t.id}`, { method: 'PATCH', body: { done: !t.done } })} />
-              {t.title}
-            </label>
-            <button className="link" onClick={() => run(`/tasks/${t.id}`, { method: 'DELETE' })}>Delete</button>
-          </li>
-        ))}
+        {data.map((t) => {
+          const patch = (body) => run(`/tasks/${t.id}`, { method: 'PATCH', body });
+          return (
+            <li key={t.id} className={`task ${t.done ? 'done' : t.starred ? 'starred' : ''}`}>
+              <label>
+                <input type="checkbox" checked={t.done} onChange={() => patch({ done: !t.done })} />
+                <span>{t.title}<small>Created on {toDate(t.created_at)}</small></span>
+              </label>
+              <button className="star" aria-label="Star task" aria-pressed={t.starred}
+                onClick={() => patch({ starred: !t.starred })}>
+                {t.starred ? '★' : '☆'}
+              </button>
+              <button className="link" onClick={() => run(`/tasks/${t.id}`, { method: 'DELETE' })}>Delete</button>
+            </li>
+          );
+        })}
       </ul>
     </>
   );

@@ -135,3 +135,32 @@ li {
 [role='alert'] {
   color: #b00020;
 }
+
+.task { 
+  gap: .5rem; 
+  padding: .75rem; 
+  border-radius: 8px; 
+  transition: transform .15s, box-shadow .15s; 
+}
+
+.task:hover { 
+  transform: scale(1.04); 
+  box-shadow: 0 4px 16px #00304d33; 
+}
+.task.starred { 
+  background: #fff4c2; 
+}
+.task label { 
+  display: flex; flex: 1; gap: .75rem; align-items: center; 
+}
+.task small { 
+  display: block; 
+  opacity: .7; 
+}
+
+.star { 
+  background: none; 
+  border: 0; 
+  font-size: 1.4rem; 
+  color: #c98a00; 
+}

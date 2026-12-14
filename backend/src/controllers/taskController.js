@@ -12,12 +12,12 @@ export function create(req, res) {
 }
 
 export function update(req, res) {
-  const { title, done } = req.body ?? {};
-  if ((title !== undefined && !validTitle(title)) ||
-      (done !== undefined && typeof done !== 'boolean')) {
+  const { title, done, starred } = req.body ?? {};
+  const badFlag = (v) => v !== undefined && typeof v !== 'boolean';
+  if ((title !== undefined && !validTitle(title)) || badFlag(done) || badFlag(starred)) {
     return res.status(400).json({ error: 'Invalid input' });
   }
-  const task = Task.update(Number(req.params.id), req.user.id, { title: title?.trim(), done });
+  const task = Task.update(Number(req.params.id), req.user.id, { title: title?.trim(), done, starred });
   return task ? res.json(task) : notFound(res);
 }
 

@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 test('shows tasks from the API', async () => {
-  fakeApi([{ id: 1, title: 'Write tests', done: false }]);
+  fakeApi([{ id: 1, title: 'Write tests', done: false, starred: false, created_at: '2026-12-14 12:00:00' }]);
   render(<TaskList token="t" onExpired={() => {}} />);
   expect(await screen.findByText('Write tests')).toBeTruthy();
 });
