@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 
-const db = new DatabaseSync('tasks.db');
+export const db = new DatabaseSync(process.env.DB_PATH || 'tasks.db');
 
 db.exec(`
   PRAGMA foreign_keys = ON;
