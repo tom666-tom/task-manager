@@ -66,7 +66,6 @@ Requires Node.js 26. In the first window:
 ```bat
 cd backend
 npm ci
-echo JWT_SECRET=local-dev-secret-change-me> .env
 npm run dev
 ```
 
