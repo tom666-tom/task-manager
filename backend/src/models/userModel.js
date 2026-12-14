@@ -8,6 +8,10 @@ export const User = {
     return { id: Number(lastInsertRowid), username, role };
   },
 
+  findById(id) {
+    return db.prepare('SELECT id, username, role FROM users WHERE id = ?').get(id);
+  },
+
   findByUsername(username) {
     return db.prepare('SELECT * FROM users WHERE username = ?').get(username);
   },
